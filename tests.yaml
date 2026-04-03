@@ -1,0 +1,24 @@
+- name: "Google is reachable"
+  url: "https://www.google.com"
+  method: GET
+  expected_status: 200
+  expect_contains: "doctype"
+
+- name: "JSONPlaceholder get post"
+  url: "https://jsonplaceholder.typicode.com/posts/1"
+  method: GET
+  expected_status: 200
+  expect_contains: "userId"
+
+- name: "Intentional failure test"
+  url: "https://jsonplaceholder.typicode.com/posts/1"
+  method: GET
+  expected_status: 500
+  expect_contains: "userId"
+
+- name: "JSONPlaceholder create post"
+  url: "https://jsonplaceholder.typicode.com/posts"
+  method: POST
+  body: '{"title": "test", "body": "hello", "userId": 1}'
+  expected_status: 201
+  expect_contains: "id"
